@@ -1,0 +1,280 @@
+:root {
+  --muro: #c9ccd1;
+  --panel: #f3f4f6;
+  --tinta: #17181c;
+  --suave: #585c66;
+  --campo: #dfe1e6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--muro);
+  color: var(--tinta);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #1d5bd8;
+  outline-offset: 2px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  height: 100dvh;
+}
+
+.muro {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 4vh 4vw;
+  background: linear-gradient(105deg, #d7d9dd, #bfc2c8);
+}
+
+#cartel {
+  display: block;
+  max-width: 100%;
+  max-height: 92vh;
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 2px 4px rgb(20 24 36 / 0.3), 14px 26px 50px -8px rgb(20 24 36 / 0.45);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 28px;
+  overflow-y: auto;
+  background: var(--panel);
+}
+
+h1 {
+  font-size: 44px;
+  font-weight: 850;
+  font-stretch: 120%;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+h2,
+legend,
+label {
+  color: var(--suave);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 7px;
+  padding: 0;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo input[type="text"] {
+  width: 100%;
+  padding: 10px 13px;
+  border: 0;
+  background: var(--campo);
+  font-weight: 550;
+}
+
+.estilos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.estilos button,
+.letras button {
+  padding: 10px 6px;
+  background: var(--campo);
+}
+
+.estilos button:hover:not([aria-pressed="true"]),
+.letras button:hover:not([aria-pressed="true"]) {
+  background: #d0d3da;
+}
+
+.estilos [aria-pressed="true"],
+.letras [aria-pressed="true"] {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.paletas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.paletas button {
+  display: flex;
+  height: 34px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.paletas span {
+  flex: 1;
+}
+
+.paletas span:first-child {
+  flex: 2;
+}
+
+.paletas [aria-pressed="true"] {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+
+.letras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.letras button {
+  height: 44px;
+  padding: 0;
+  font-size: 21px;
+  line-height: 1;
+}
+
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: linear-gradient(var(--tinta), var(--tinta)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 26px;
+  background: var(--tinta);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background: var(--tinta);
+}
+
+.acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.acciones button {
+  padding: 14px 10px;
+  background: var(--campo);
+  font-weight: 650;
+}
+
+.acciones button:hover {
+  background: #d0d3da;
+}
+
+.acciones .principal {
+  background: #1d5bd8;
+  color: #fff;
+}
+
+.acciones .principal:hover {
+  background: #1749b0;
+}
+
+.anteriores {
+  min-height: 98px;
+}
+
+.tiras {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tiras button {
+  padding: 0;
+  aspect-ratio: 3 / 4;
+  background: none;
+}
+
+.tiras img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tiras button:hover {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+.credito {
+  margin-top: auto;
+  color: var(--suave);
+  font-size: 15px;
+}
+
+.credito a {
+  color: var(--tinta);
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .muro {
+    padding: 24px;
+  }
+
+  #cartel {
+    max-height: 74svh;
+  }
+
+  .panel {
+    padding: 24px 20px 32px;
+  }
+}

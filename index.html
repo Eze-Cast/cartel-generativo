@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cartel: estudio de carteles generativos</title>
+    <meta name="description" content="Escribe un título, elige un estilo y una paleta, y descarga un cartel único en alta resolución." />
+    <meta name="theme-color" content="#c9ccd1" />
+    <meta property="og:title" content="Cartel: estudio de carteles generativos" />
+    <meta property="og:description" content="Escribe un título, elige un estilo y descarga un cartel único." />
+    <meta property="og:image" content="https://eze-cast.github.io/cartel-generativo/assets/vista.png" />
+    <link rel="icon" href="assets/icono.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bagel+Fat+One&family=Gloock&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <main>
+      <section class="muro" aria-label="Vista del cartel">
+        <canvas id="cartel" role="img"></canvas>
+      </section>
+
+      <section class="panel" aria-label="Opciones del cartel">
+        <h1>Cartel</h1>
+
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input id="titulo" type="text" maxlength="28" value="Marea alta" />
+        </div>
+
+        <div class="campo">
+          <label for="linea">Texto de abajo</label>
+          <input id="linea" type="text" maxlength="70" value="Conciertos junto al mar, 14 al 18 de agosto" />
+        </div>
+
+        <fieldset>
+          <legend>Estilo</legend>
+          <div class="estilos" id="estilos"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Paleta</legend>
+          <div class="paletas" id="paletas"></div>
+        </fieldset>
+
+        <div class="fila">
+          <fieldset>
+            <legend>Letra</legend>
+            <div class="letras" id="letras"></div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="detalle">Detalle</label>
+            <input id="detalle" type="range" min="0" max="100" value="50" />
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button class="principal" id="otro" type="button">Otro diseño</button>
+          <button id="descargar" type="button">Descargar imagen</button>
+        </div>
+
+        <div class="anteriores" id="historial" hidden>
+          <h2>Diseños anteriores</h2>
+          <div class="tiras" id="anteriores"></div>
+        </div>
+
+        <p class="credito">Hecho por <a href="https://www.ezekielcastillo.com.mx/">Ezekiel Castillo</a></p>
+      </section>
+    </main>
+
+    <script src="js/azar.js" defer></script>
+    <script src="js/estilos.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
